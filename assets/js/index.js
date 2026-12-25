@@ -27,3 +27,45 @@ const themeToggleBtn = document.getElementById("theme-toggle-button");
 themeToggleBtn.addEventListener("click", function(){
     mainElement.classList.toggle("dark");
 })
+
+// Portfolio navs and tabs
+const portfolioFiltersBtns = document.querySelectorAll("#portfolio-filters button");
+const portfolioGrid = document.getElementById("portfolio-grid");
+const portfolioGridItems = Array.from(document.querySelectorAll("#portfolio-grid div[data-category]"));
+const serializer = new XMLSerializer();
+
+function displayPortfolioGridItems(items) {
+    let innerHTML = "";
+    items.forEach(function(item) {
+        innerHTML += serializer.serializeToString(item);
+    })
+    portfolioGrid.innerHTML = innerHTML;
+}
+
+portfolioFiltersBtns.forEach((currentBtn)=>{
+    currentBtn.addEventListener("click", function(){
+        const currentCategory = currentBtn.getAttribute("data-filter");
+        portfolioFiltersBtns.forEach(function(btn){
+            const category = btn.getAttribute("data-filter");
+            console.log(currentCategory);
+            console.log(category);
+            if(currentCategory === category) {
+                currentBtn.classList.add("active", "bg-linear-to-r", "from-primary","to-secondary","text-white","shadow-lg","shadow-primary/50");
+                currentBtn.setAttribute("aria-pressed", "true");
+            }else {
+                if(category === "all") {
+                    btn.classList.add("bg-white","dark:bg-slate-800","text-slate-600","dark:text-slate-300","border","border-slate-300","dark:border-slate-700");
+                }
+                btn.classList.remove("active", "bg-linear-to-r", "from-primary","to-secondary","text-white","shadow-lg","shadow-primary/50");
+                btn.setAttribute("aria-pressed", "false");
+            }
+        })
+        
+        const portfolioItems = portfolioGridItems.filter(function(item){
+            const itemCategory = item.getAttribute("data-category");
+            return currentCategory === "all" || itemCategory === currentCategory;
+        })
+
+        displayPortfolioGridItems(portfolioItems);
+    })
+})
