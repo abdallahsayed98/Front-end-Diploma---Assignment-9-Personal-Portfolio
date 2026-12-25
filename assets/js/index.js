@@ -1,3 +1,4 @@
+// Active link trigger
 const sections = document.querySelectorAll('main section[id]');
 const navLinks = document.querySelectorAll('#header a');
 
@@ -18,3 +19,11 @@ window.addEventListener('scroll', () => {
         link.setAttribute('aria-current', isActive ? 'page' : 'false');
     });
 }, { passive: true });
+
+// Theme switch
+const mainElement = document.getElementsByTagName("html")[0];
+const themeToggleBtn = document.getElementById("theme-toggle-button");
+
+themeToggleBtn.addEventListener("click", function(){
+    mainElement.classList.toggle("dark");
+})
