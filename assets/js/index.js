@@ -1,3 +1,132 @@
+// Sidebar
+const settingsToggleBtn = document.getElementById("settings-toggle");
+const closeSettingsBtn = document.getElementById("close-settings");
+const settingsSidebar = document.getElementById("settings-sidebar");
+
+closeSettingsBtn.addEventListener("click", function(){
+    settingsSidebar.classList.add("translate-x-full");
+    settingsSidebar.setAttribute("aria-hidden", "true");
+    settingsToggleBtn.setAttribute("aria-expanded", "false");
+    settingsToggleBtn.style.right = "0";
+})
+
+settingsToggleBtn.addEventListener("click", function(){
+    // const isExpanded = this.getAttribute("aria-expanded") === "true";
+    settingsSidebar.classList.remove("translate-x-full");
+    settingsSidebar.setAttribute("aria-hidden", "false");
+    this.setAttribute("aria-expanded", "true");
+    settingsToggleBtn.style.right = "20rem";
+    // if(isExpanded){
+    //     this.setAttribute("aria-expanded", "false");
+    //     settingsSidebar.setAttribute("aria-hidden", "true");
+    // }
+    // else{
+    //     this.setAttribute("aria-expanded", "true");
+    //     settingsSidebar.setAttribute("aria-hidden", "false");
+    // }
+})
+
+// fonts switch
+const fontBtns = Array.from(document.getElementsByClassName("font-option"));
+let selectedFont = localStorage.getItem("selectedFont") || "tajawal";
+setFont(selectedFont);
+
+function switchFonts(){
+    fontBtns.forEach(function(btn){
+        const currentFont = btn.getAttribute("data-font");
+        if(currentFont === selectedFont){
+            btn.setAttribute("aria-checked", "true");
+            btn.classList.add("active","border-primary","bg-slate-50","dark:bg-slate-800");
+            btn.classList.remove("border-slate-200","dark:border-slate-700");
+        }else{
+            btn.setAttribute("aria-checked", "false");
+            btn.classList.remove("active","border-primary","bg-slate-50","dark:bg-slate-800");
+            btn.classList.add("border-slate-200","dark:border-slate-700");
+        }
+    })
+}
+
+function setFont(font){
+    selectedFont = font;
+    localStorage.setItem("selectedFont", selectedFont);
+    document.body.style.fontFamily = `${selectedFont}, sans-serif`;
+    switchFonts();
+}
+
+fontBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+        selectedFont = btn.getAttribute("data-font");
+        setFont(selectedFont);
+    })
+})
+
+// Theme grid colors
+const themeColorsGrid = document.getElementById("theme-colors-grid");
+const themeColors = [{
+    "primary": "#6366f1",
+    "secondary": "#8b5cf6",
+    "accent": "#a855f7",
+    "title": "Purple Blue"
+},
+{
+    "primary": "#ec4899",
+    "secondary": "#f97316",
+    "accent": "#fb923c",
+    "title": "Pink Orange"
+},
+{
+    "primary": "#10b981",
+    "secondary": "#059669",
+    "accent": "#34d399",
+    "title": "Green Emerald"
+},
+{
+    "primary": "#3b82f6",
+    "secondary": "#06b6d4",
+    "accent": "#22d3ee",
+    "title": "Blue Cyan"
+},
+{
+    "primary": "#ef4444",
+    "secondary": "#f43f5e",
+    "accent": "#fb7185",
+    "title": "Red Rose"
+},
+{
+    "primary": "#f59e0b",
+    "secondary": "#ea580c",
+    "accent": "#fbbf24",
+    "title": "Amber Orange"
+}]
+let selectedColorIndex = Number(localStorage.getItem("selectedColorIndex") || 0) ;
+setColor(selectedColorIndex);
+
+function setColor(index){
+    selectedColorIndex = index;
+    localStorage.setItem("selectedColorIndex", selectedColorIndex);
+    populateColors();
+    document.documentElement.style.setProperty("--color-primary", themeColors[index].primary);
+    document.documentElement.style.setProperty("--color-secondary", themeColors[index].secondary);
+    document.documentElement.style.setProperty("--color-accent", themeColors[index].accent);
+}
+
+function populateColors(){
+    let innerHTML = "";
+    themeColors.forEach(function(color,i){
+        innerHTML += `<button class="w-12 h-12 rounded-full cursor-pointer transition-transform hover:scale-110 border-2 border-slate-200 dark:border-slate-700 hover:border-primary shadow-sm ${selectedColorIndex === i ? 'ring-2 ring-primary ring-offset-2 ring-offset-white dark:ring-offset-slate-900': ''}" 
+        title="${color.title}" data-primary="${color.primary}" data-secondary="${color.secondary}" style="background: linear-gradient(135deg, ${color.primary}, ${color.secondary});" onclick="setColor(${i})"></button>`;
+    });
+    themeColorsGrid.innerHTML = innerHTML;
+}
+
+// Reset
+const resetBtn = document.getElementById("reset-settings");
+
+resetBtn.addEventListener("click", function(){
+    setFont("tajawal");
+    setColor(0);
+})
+
 // Scroll to Top
 const scrollToTopBtn = document.getElementById("scroll-to-top");
 
