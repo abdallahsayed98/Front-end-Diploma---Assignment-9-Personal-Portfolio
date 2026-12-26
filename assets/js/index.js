@@ -79,8 +79,6 @@ portfolioFiltersBtns.forEach((currentBtn) => {
         const currentCategory = currentBtn.getAttribute("data-filter");
         portfolioFiltersBtns.forEach(function (btn) {
             const category = btn.getAttribute("data-filter");
-            console.log(currentCategory);
-            console.log(category);
             if (currentCategory === category) {
                 currentBtn.classList.add(
                     "active",
@@ -127,3 +125,62 @@ portfolioFiltersBtns.forEach((currentBtn) => {
         displayPortfolioGridItems(portfolioItems);
     });
 });
+
+// Carousel 
+const carouselIndicatorBtns = document.querySelectorAll(".carousel-indicator");
+const testimonialsCarousel = document.getElementById("testimonials-carousel");
+const testimonialCards = document.querySelectorAll(".testimonial-card");
+const nextTestimonialBtn = document.getElementById("next-testimonial");
+const prevTestimonialBtn = document.getElementById("prev-testimonial");
+
+let carouselIndex = 0;
+
+function displayCarousel(index) {
+    let innerHTML = "";
+    for(let i=index; i< testimonialCards.length; i++){
+        innerHTML += serializer.serializeToString(testimonialCards[i]);
+    }
+    testimonialsCarousel.innerHTML = innerHTML;
+    toggleCarouselIndicators(carouselIndex);
+}
+
+function toggleCarouselIndicators(index) {
+    carouselIndicatorBtns.forEach(function(btn){
+        const currentIndex = Number(btn.getAttribute("data-index"));
+        if(currentIndex === index) {
+            btn.classList.add("bg-accent");
+            btn.classList.remove("dark:bg-slate-600");
+            btn.setAttribute("aria-selected","true");
+        }
+        else {
+            btn.classList.remove("bg-accent");
+            btn.classList.add("dark:bg-slate-600");
+            btn.setAttribute("aria-selected","false");
+        }
+    })
+}
+
+carouselIndicatorBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+        carouselIndex = Number(this.getAttribute("data-index"));
+        displayCarousel(carouselIndex);
+    })
+})
+
+prevTestimonialBtn.addEventListener("click", function(){
+    if(carouselIndex > 0) {
+        carouselIndex -=1;
+    }else {
+        carouselIndex = carouselIndicatorBtns.length -1;
+    }
+    displayCarousel(carouselIndex);
+})
+
+nextTestimonialBtn.addEventListener("click", function(){
+    if(carouselIndex < carouselIndicatorBtns.length-1) {
+        carouselIndex +=1;
+    }else {
+        carouselIndex = 0;
+    }
+    displayCarousel(carouselIndex);
+})
